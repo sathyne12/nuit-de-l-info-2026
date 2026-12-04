@@ -154,16 +154,14 @@ La progression repose sur l'exploration, les observations, les missions, la gest
 ### 🔫 Défi Laser Game Evolution
 
 * **Intitulé :** *Dédale emagresal of ze night*
-* **Notre réalisation :** ce défi n'est pas implémenté dans la version actuelle du dépôt.
-* **Où le trouver :** aucun emplacement dédié à ce stade.
-* **Commandes / règles :** sans objet dans cette version.
+* **Notre réalisation :** Un labyrinthe à taille humaine dans une grotte !
+* **Où le trouver :** Le labyrinthe se trouve dans la grotte à côté de l'oasis lorsque la tablette est fermée.
+* **Action et séquences cachées :** Pluie d'étincelles (trois gerbes de lumière dorée à la suite), Grondement (la caméra tremble pendant environ 2 secondes et de la poussière tombe du plafond), Lueur de cristal (le brouillard de la grotte devient violet et pulse pendant 12 secondes), Plume (gravité réduite et saut plus haut pendant 12 secondes), Vent du désert (plus de vitesse en marchant et en courant, champ de vision élargi pendant 10 secondes), Ténèbres (les lumières baissent fortement et le brouillard s'épaissit pendant 6 secondes), Vertige (la caméra tangue de gauche à droite pendant 5 secondes), Sablier (10 secondes retirées au chronomètre, si la course est lancée).
 
 ### 🎓 Défi CESI Arras
 
 * **Intitulé :** *Faire revenir une mascotte d'antan*
-* **Notre réalisation :** la mascotte dédiée n'est pas implémentée dans la version actuelle. Le projet contient toutefois Pingu pour le défi Kernel Panic Systems.
-* **Où le trouver :** application **Pingu envahit la page !**.
-* **Choix techniques :** personnage en SVG pixelisé animé en React/CSS.
+* **Notre réalisation :** la mascotte dédiée n'est pas implémentée dans la version actuelle.
 
 ## 📚 Documentation technique
 
