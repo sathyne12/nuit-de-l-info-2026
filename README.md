@@ -1,6 +1,6 @@
 # 🌙 Nuit de l'Info 2026
 
-🔗 **Lien vers le site en ligne :** [https://serveur.tail9e8fb6.ts.net/](https://discord.com/channels/@me/1198264715504271371/1578256742100373555)
+🔗 **Lien vers le site en ligne :** [https://serveur.tail9e8fb6.ts.net/](https://serveur.tail9e8fb6.ts.net/)
 
 🔗 **Dépôt GitHub :** [github.com/sathyne12/nuit-de-l-info-2026](https://github.com/sathyne12/nuit-de-l-info-2026)
 
