@@ -1,0 +1,17 @@
+# Production : le jeu 3D Desert Oasis avec la tablette PDA OS intégrée, servi en HTTP sur le port 80.
+# À lancer depuis la racine du dépôt :
+#
+#   docker compose up -d --build
+#
+# Le jeu est ensuite accessible sur http://IP_DU_SERVEUR/. Voir DEPLOIEMENT.md.
+
+services:
+  jeu:
+    build:
+      # Le jeu (virtual-os/game) et la tablette (virtual-os/src) se construisent depuis le dossier virtual-os.
+      context: ./virtual-os
+    image: desert-oasis:latest
+    container_name: desert-oasis
+    restart: unless-stopped
+    ports:
+      - "80:8080"

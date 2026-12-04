@@ -1,0 +1,36 @@
+# --- Dépendances ---
+node_modules/
+
+# --- Builds ---
+# Bibliothèque (npm run build:lib)
+/dist/
+# Application de démonstration (npm run build)
+/dist-demo/
+*.tsbuildinfo
+# Cache Vite / Vitest
+.vite/
+node_modules/.vite/
+
+# --- Tests / couverture ---
+/coverage/
+
+# --- Variables d'environnement ---
+.env
+.env*.local
+
+# --- Journaux ---
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# --- Système et éditeurs ---
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+/dist-game/

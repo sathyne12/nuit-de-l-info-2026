@@ -1,0 +1,183 @@
+/*
+ * Styles de l'OS.
+ * - Pas de preflight global de Tailwind : la réinitialisation est limitée à .vos-root
+ *   pour ne pas perturber la page / le jeu hôte.
+ * - Toutes les couleurs, rayons, ombres et densités passent par des variables --os-*
+ *   (voir tokens.css) exposées à Tailwind via @theme inline.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./tokens.css";
+/* Le jeu Vite possède une autre racine que la démo autonome. */
+@source "../";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant compact (&:where([data-breakpoint="compact"], [data-breakpoint="compact"] *));
+@custom-variant large (&:where([data-breakpoint="large"], [data-breakpoint="large"] *));
+
+@theme inline {
+  --color-os-bg: var(--os-bg);
+  --color-window: var(--os-window-bg);
+  --color-window-header: var(--os-window-header);
+  --color-panel: var(--os-panel);
+  --color-surface: var(--os-surface);
+  --color-surface-2: var(--os-surface-2);
+  --color-control: var(--os-control);
+  --color-hover: var(--os-hover);
+  --color-active: var(--os-active);
+  --color-fg: var(--os-fg);
+  --color-fg-muted: var(--os-fg-muted);
+  --color-fg-subtle: var(--os-fg-subtle);
+  --color-line: var(--os-border);
+  --color-line-strong: var(--os-border-strong);
+  --color-accent: var(--os-accent);
+  --color-accent-fg: var(--os-accent-fg);
+  --color-accent-soft: var(--os-accent-soft);
+  --color-success: var(--os-success);
+  --color-warning: var(--os-warning);
+  --color-danger: var(--os-danger);
+  --color-info: var(--os-info);
+
+  --radius-window: var(--os-radius-window);
+  --radius-panel: var(--os-radius-panel);
+  --radius-control: var(--os-radius-control);
+  --radius-chip: var(--os-radius-chip);
+
+  --shadow-window: var(--os-shadow-window);
+  --shadow-window-active: var(--os-shadow-window-active);
+  --shadow-popover: var(--os-shadow-popover);
+  --shadow-widget: var(--os-shadow-widget);
+
+  --font-os: var(--os-font-sans);
+  --font-mono-os: var(--os-font-mono);
+}
+
+@layer base {
+  :where(.vos-root) {
+    all: initial;
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    isolation: isolate;
+    container: os / size;
+    font-family: var(--os-font-sans);
+    font-size: var(--text-sm);
+    line-height: 1.45;
+    color: var(--os-fg);
+    background: var(--os-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: dark;
+  }
+  :where(.vos-root[data-theme="light"]) {
+    color-scheme: light;
+  }
+  :where(.vos-root) *,
+  :where(.vos-root) *::before,
+  :where(.vos-root) *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid var(--os-border);
+  }
+  :where(.vos-root) :is(button, input, select, textarea) {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    letter-spacing: inherit;
+  }
+  :where(.vos-root) button {
+    cursor: default;
+  }
+  :where(.vos-root) :is(input, textarea, [contenteditable="true"], .vos-selectable) {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  :where(.vos-root) :is(ul, ol) {
+    list-style: none;
+  }
+  :where(.vos-root) a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  :where(.vos-root) :is(img, svg, video, canvas, iframe) {
+    display: block;
+    max-width: 100%;
+  }
+  :where(.vos-root) :focus {
+    outline: none;
+  }
+  :where(.vos-root) :focus-visible {
+    outline: 2px solid var(--os-accent);
+    outline-offset: 2px;
+  }
+  :where(.vos-root) ::placeholder {
+    color: var(--os-fg-subtle);
+  }
+  :where(.vos-root) ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  :where(.vos-root) ::-webkit-scrollbar-thumb {
+    background: var(--os-scrollbar);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  :where(.vos-root) ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  /* Les iframes ne capturent pas le pointeur pendant un déplacement / redimensionnement. */
+  .vos-root[data-interacting="true"] iframe {
+    pointer-events: none;
+  }
+  .vos-glass {
+    background: var(--os-panel);
+    backdrop-filter: blur(var(--os-blur)) saturate(1.4);
+    -webkit-backdrop-filter: blur(var(--os-blur)) saturate(1.4);
+  }
+  .vos-window-content {
+    container-type: inline-size;
+    container-name: window;
+  }
+  .vos-scroll {
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--os-scrollbar) transparent;
+  }
+  /* Bureau : défilement vertical possible (petits écrans), sans barre visible. */
+  .vos-desktop-scroll {
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  .vos-desktop-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  .vos-root[data-tablet-state="CLOSED"] .vos-screen {
+    visibility: hidden;
+  }
+  .vos-screen {
+    transition: opacity 280ms ease, filter 280ms ease;
+  }
+  .vos-root[data-tablet-state="OPENING"] .vos-screen,
+  .vos-root[data-tablet-state="CLOSING"] .vos-screen {
+    opacity: 0.35;
+    filter: blur(2px);
+    pointer-events: none;
+  }
+  .vos-root[data-motion="off"] .vos-screen {
+    transition: none;
+  }
+}

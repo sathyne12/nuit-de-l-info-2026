@@ -1,0 +1,54 @@
+{
+  "name": "virtual-os",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Système d'exploitation virtuel modulaire (React) destiné à être intégré dans un jeu Babylon.js.",
+  "main": "./dist/virtual-os.js",
+  "module": "./dist/virtual-os.js",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./dist/virtual-os.js",
+    "./style.css": "./dist/virtual-os.css"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:lib": "vite build --config vite.lib.config.ts",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "create:app": "node scripts/create-app.mjs",
+    "create:widget": "node scripts/create-widget.mjs",
+    "game:dev": "vite --config vite.game.config.ts",
+    "game:build": "tsc --noEmit && vite build --config vite.game.config.ts",
+    "game:preview": "vite preview --config vite.game.config.ts"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "dependencies": {
+    "@babylonjs/core": "9.27.1",
+    "@babylonjs/loaders": "9.27.1",
+    "lucide-react": "^1.87.0",
+    "motion": "^14.14.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

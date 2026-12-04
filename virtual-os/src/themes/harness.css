@@ -1,0 +1,9 @@
+/* Styles du banc de test uniquement (la page de démo) — non inclus dans la bibliothèque. */
+@import "tailwindcss/preflight.css" layer(base);
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #0a0a0a;
+}

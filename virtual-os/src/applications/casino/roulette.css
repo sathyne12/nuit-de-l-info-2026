@@ -1,0 +1,50 @@
+/* Couleurs propres à la roulette (roue et tapis). Le reste de l'interface utilise les tokens de l'OS. */
+:root {
+  --roulette-red: #b4232c;
+  --roulette-black: #1c1c1f;
+  --roulette-green: #12704f;
+  --roulette-felt: #0f4f3a;
+  --roulette-felt-line: rgb(255 255 255 / 0.18);
+  --roulette-ink: #ffffff;
+  --roulette-rim: #3a2f25;
+}
+
+/* La roue tourne dans le sens horaire et ralentit jusqu'à placer la case tirée sous le repère. */
+.roulette-wheel {
+  transition: transform var(--roulette-spin, 4200ms) cubic-bezier(0.15, 0.75, 0.2, 1);
+}
+
+/* La bille tourne en sens inverse sur la piste extérieure… */
+.roulette-ball-orbit {
+  transition: transform var(--roulette-spin, 4200ms) cubic-bezier(0.25, 0.6, 0.3, 1);
+}
+
+/* …puis tombe dans la case en fin de course. 371 % = écart entre la piste et la case, en diamètres de bille. */
+.roulette-ball {
+  transform: translateY(371%);
+}
+.roulette-ball.is-dropping {
+  animation: roulette-drop var(--roulette-spin, 4200ms) ease-in forwards;
+}
+@keyframes roulette-drop {
+  0%,
+  70% {
+    transform: translateY(0);
+  }
+  92% {
+    transform: translateY(400%);
+  }
+  100% {
+    transform: translateY(371%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roulette-wheel,
+  .roulette-ball-orbit {
+    transition: none;
+  }
+  .roulette-ball.is-dropping {
+    animation: none;
+  }
+}

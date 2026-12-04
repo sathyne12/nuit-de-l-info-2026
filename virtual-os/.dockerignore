@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-demo
+dist-game
+coverage
+.vite
+*.tsbuildinfo
+*.log
+.env
+.env.*
+.DS_Store
+.git
+Dockerfile
+.dockerignore

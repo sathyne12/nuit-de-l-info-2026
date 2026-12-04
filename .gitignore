@@ -1,0 +1,29 @@
+# --- Dépendances ---
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# --- Next.js ---
+/.next/
+/out/
+/build/
+*.tsbuildinfo
+
+# --- Babylon.js Editor ---
+# Cache des textures et script compilé du mode Play : régénérés par l'éditeur.
+# (public/scene/ reste suivi : c'est la scène exportée chargée par le jeu.)
+/.bjseditor/
+
+# --- Variables d'environnement ---
+.env
+.env*.local
+
+# --- Déploiement ---
+.vercel
+
+

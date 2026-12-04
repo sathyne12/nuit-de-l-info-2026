@@ -1,0 +1,31 @@
+/* Couleurs de la boutique Decathlon (page web claire, indépendante du thème de l'OS). */
+:root {
+  --dkt-blue: #3643ba;
+  --dkt-blue-strong: #2a338f;
+  --dkt-blue-soft: #eceefb;
+  --dkt-ink: #101010;
+  --dkt-muted: #5b5b5b;
+  --dkt-line: #e2e1df;
+  --dkt-page: #f5f4f3;
+  --dkt-surface: #ffffff;
+  --dkt-sale: #c8102e;
+  --dkt-ok: #00704a;
+  --dkt-warn: #9a5b00;
+  --dkt-shadow: rgb(16 16 16 / 0.08);
+}
+
+.dkt-card {
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+.dkt-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px var(--dkt-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dkt-card,
+  .dkt-card:hover {
+    transition: none;
+    transform: none;
+  }
+}

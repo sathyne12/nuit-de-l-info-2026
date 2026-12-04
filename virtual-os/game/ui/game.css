@@ -1,0 +1,88 @@
+/* Hallmark · checked: 2026-12-04 · genre: atmospheric (inferred) · built: Hallmark · hero: Stage, la scène 3D en direct · nav: la marque de l'équipe et deux outils · footer: les touches réelles et le crédit · redesign: polish */
+/* Hallmark · polish: équipe 100% Vanilla dans l'en-tête, « Clavier et souris » remplacé par les touches de game/input/Input.ts, espacements sur la grille de 4 px, huit états des boutons */
+/* La scène interactive occupe le cadre entier, avec une ombre locale sous les commandes. */
+:root {
+  --field-white:#fcf8ed; --field-ink:#22352c; --field-line:rgb(255 249 228 / .42);
+  --field-glass:rgb(25 37 29 / .45); --field-shade:rgb(18 32 26 / .84);
+  --field-faint:rgb(244 241 221 / .14); --field-panel:#263a30; --field-clear:transparent;
+  --field-sage:#cfdbc1; --field-gold:#e9c577; --field-focus:#ffde94;
+  --field-type:"Avenir Next","Inter",system-ui,sans-serif; --field-display:"Baskervville","Iowan Old Style",Georgia,serif;
+}
+html,body,#root,.field-app { margin:0; width:100%;height:100%; }
+html,body {overflow-x:clip;overflow-y:hidden;}
+.field-app {position:relative;overflow:clip;background:var(--field-ink);}
+.field-app>canvas,.tablet-host,.field-menu,.field-hud {position:absolute;inset:0;width:100%;height:100%;}
+.field-app>canvas {display:block;touch-action:none;outline:none;}
+.tablet-host {transform-origin:0 0;opacity:0;visibility:hidden;outline:none;overflow:clip;z-index:2;}
+.field-menu,.field-hud,.debug-panel {font-family:var(--field-type);color:var(--field-white);}
+.field-menu {z-index:5;background:linear-gradient(0deg,var(--field-shade),var(--field-clear) 62%),linear-gradient(90deg,var(--field-glass),var(--field-clear) 68%);}
+.field-chrome {box-sizing:border-box;height:100%;max-width:1800px;margin:auto;padding:clamp(24px,4.5vh,48px) clamp(24px,5.6vw,96px) clamp(16px,3.8vh,44px);display:flex;flex-direction:column;}
+.field-header,.field-footer,.field-actions,.field-tools,.field-brand,.field-footer span,.hud-controls,.field-dialog .dialog-top {display:flex;align-items:center;}
+.field-header,.field-footer,.dialog-top {justify-content:space-between;}
+.field-brand {gap:12px;text-shadow:0 2px 6px var(--field-glass);}
+.field-brand>span {display:flex;flex-direction:column;line-height:1.2;}
+.field-brand strong {font-size:17px;font-weight:650;}
+.field-brand small {font-size:13px;color:var(--field-sage);}
+.field-tools {gap:8px;}
+.field-menu button,.field-hud button,.debug-panel button {cursor:pointer;color:inherit;font:inherit;}
+.field-tools button,.hud-controls button {display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:40px;border:1px solid var(--field-line);border-radius:50%;background:var(--field-glass);}
+.field-tools svg {width:17px;height:17px;}
+.landing-body {margin-top:auto;margin-bottom:clamp(32px,8vh,96px);max-width:850px;}
+.landing-body h1 {text-wrap:balance;font-family:var(--field-display);font-size:clamp(56px,8.5vw,150px);font-weight:400;line-height:.98;letter-spacing:-.052em;margin:0;min-width:0;overflow-wrap:break-word;}
+.landing-body p {font-size:clamp(16px,1.3vw,23px);line-height:1.55;margin:16px 0 32px;}
+.field-actions {flex-wrap:wrap;gap:12px;}
+.field-actions button,.field-primary {border-radius:5px;min-height:49px;display:inline-flex;align-items:center;justify-content:center;gap:16px;padding:0 24px;transition:transform .12s ease-out,background-color .12s ease-out;}
+.field-menu .field-primary {border:1px solid var(--field-white);color:var(--field-ink);background:var(--field-white);font-weight:650;}
+.field-secondary {border:1px solid var(--field-line);background:var(--field-glass);}
+.field-menu button:hover,.field-hud button:hover,.debug-panel button:hover {filter:brightness(1.12);}
+.field-menu .field-primary:hover {background:var(--field-sage);border-color:var(--field-sage);}
+.field-menu button:active:not(:disabled),.field-hud button:active,.debug-panel button:active {transform:scale(.97);}
+.field-menu button:disabled {opacity:.5;cursor:not-allowed;filter:none;}
+.field-menu :focus-visible,.field-hud :focus-visible,.debug-panel :focus-visible {outline:3px solid var(--field-focus);outline-offset:3px;}
+.field-footer {font-size:13px;border-top:1px solid var(--field-line);padding-top:16px;gap:16px;flex-wrap:wrap;}
+.field-keys {display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;padding:0;list-style:none;}
+.field-keys li {display:inline-flex;align-items:center;gap:4px;}
+.field-keys li>:last-of-type {margin-right:4px;}
+.field-keys kbd {font:inherit;font-size:12px;min-width:12px;text-align:center;border:1px solid var(--field-line);border-radius:4px;padding:0 4px;background:var(--field-glass);}
+.field-credit {color:var(--field-sage);}
+.field-footer span {gap:8px;}
+.field-loading {width:min(300px,90%);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;}
+.field-loading progress {width:100%;height:4px;accent-color:var(--field-gold);}
+.landing-body small {display:block;margin-bottom:16px;}
+.guide-backdrop {position:absolute;inset:0;display:grid;place-items:center;background:var(--field-shade);padding:16px;}
+.field-dialog,.debug-panel {color:var(--field-white);background:var(--field-panel);border:1px solid var(--field-line);border-radius:10px;padding:24px;box-sizing:border-box;}
+.field-dialog {width:min(460px,100%);max-height:90%;overflow:auto;}
+.field-dialog h2 {margin:0;text-wrap:balance;font:400 34px var(--field-display);}
+.dialog-top button,.guide-tabs button,.debug-panel button {background:var(--field-faint);border:1px solid var(--field-line);border-radius:4px;padding:4px 12px;}
+.guide-tabs {display:flex;gap:8px;margin:20px 0;}
+.guide-tabs [aria-pressed=true] {background:var(--field-white);color:var(--field-ink);}
+.field-dialog dl {margin:0;}
+.field-dialog dl div,.sliders label {display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--field-line);padding:8px 0;gap:12px;}
+.sliders label {padding:12px 0;flex-wrap:wrap;}
+.sliders input[type=range] {width:100%;accent-color:var(--field-gold);}
+.field-hud {pointer-events:none;z-index:3;}
+.crosshair {position:absolute;left:50%;top:50%;width:4px;height:4px;transform:translate(-50%,-50%);border-radius:50%;background:var(--field-white);box-shadow:0 0 3px var(--field-ink);}
+.target-prompt,.game-toast,.drag-tip,.hud-controls button {background:var(--field-shade);border-radius:5px;padding:8px 16px;}
+.target-prompt {position:absolute;left:50%;top:55%;transform:translateX(-50%);white-space:nowrap;}
+.game-toast {position:absolute;top:24px;right:24px;max-width:min(360px,75%);}
+.hud-controls {position:absolute;right:24px;bottom:24px;gap:8px;pointer-events:auto;}
+.hud-controls button {gap:8px;}
+.field-hud kbd,.field-dialog kbd {font:inherit;font-size:.82em;border:1px solid var(--field-line);border-radius:4px;padding:0 4px;}
+.drag-tip {position:absolute;left:18px;top:18px;font-size:13px;}
+.debug-panel {position:absolute;right:12px;top:66px;z-index:8;width:245px;max-height:75%;overflow:auto;font-size:12px;}
+.debug-panel pre {margin:4px 0;font-size:11px;}
+.debug-panel button {margin:2px;}
+.maze-hud {position:absolute;left:50%;top:20px;transform:translateX(-50%);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 16px;max-width:min(560px,90%);padding:8px 20px;border:1px solid var(--field-line);border-radius:8px;background:var(--field-shade);font-size:14px;}
+.maze-hud span {display:inline-flex;align-items:center;gap:8px;}
+.maze-hud-time strong {font-size:24px;font-variant-numeric:tabular-nums;font-weight:650;}
+.maze-hud small {flex-basis:100%;text-align:center;font-size:12px;color:var(--field-sage);}
+.maze-hud ~ .game-toast {top:112px;}
+.maze-hud.is-done {border-color:var(--field-gold);}
+.maze-hud.is-done .maze-hud-time strong {color:var(--field-gold);}
+.maze-fade {position:absolute;inset:0;z-index:6;background:var(--field-ink);opacity:0;pointer-events:none;transition:opacity .32s ease-in-out;}
+.maze-fade.is-on {opacity:1;}
+.maze-flash {position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(circle at 50% 55%,var(--field-clear) 20%,var(--flash) 100%);opacity:0;animation:maze-flash .9s ease-out;}
+@keyframes maze-flash {from{opacity:.75;} to{opacity:0;}}
+@media (max-width:520px) { .field-actions button{min-height:48px;padding:0 16px;gap:8px;}.landing-body{margin-bottom:40px;}.field-header{align-items:flex-start;} }
+@media (max-height:510px) {.landing-body{margin-bottom:16px;}.landing-body p{margin:8px 0 12px;}.field-footer{padding-top:8px;}}
+@media (prefers-reduced-motion:reduce) {.maze-flash{animation:none;}.maze-fade{transition:none;}.field-menu *{scroll-behavior:auto;transition:none;}.field-menu button:active:not(:disabled){transform:none;}}
